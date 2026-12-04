@@ -286,7 +286,7 @@ ${contractCode}
     addDebugInfo('📤 Calling Mistral API...');
     
     const response = await mistralClient.chat.complete({
-      model: "mistral-large-latest",
+      model: "mistral-small-latest",
       messages: [{ role: "user", content: enhancedPrompt }],
       responseFormat: { type: "json_object" },
       temperature: 0.1,
