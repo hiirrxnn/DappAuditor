@@ -75,21 +75,21 @@ function MainLayout({ children }: RootLayoutProps) {
                 <div className="absolute inset-0 bg-white/20 rounded-full blur-[10px] group-hover:bg-white/30 transition-all duration-300"></div>
                 <Image 
                   src="/logo.svg"
-                  alt="AuditFi Logo"
+                  alt="DappAuditor Logo"
                   width={34}
                   height={34}
                   className="relative z-10 group-hover:scale-105 transition-transform duration-300"
                 />
               </div>
               <span className="text-xl font-mono font-bold text-white group-hover:text-gray-300 transition-colors duration-200">
-                AuditFi
+                DappAuditor
               </span>
             </Link>
 
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center space-x-1">
               {/* Nav Links */}
-              <NavLink href="/contract-builder">Contract-builder</NavLink>
+              {/* <NavLink href="/contract-builder">Contract-builder</NavLink> */}
               <NavLink href="/testcase-generator">Test</NavLink>
               <NavLink href="/audit">Audit</NavLink>
               <NavLink href="/reports">Reports</NavLink>
@@ -199,7 +199,7 @@ function MainLayout({ children }: RootLayoutProps) {
             className="md:hidden bg-dark-50/90 backdrop-blur-md border-b border-gray-800"
           >
             <div className="px-4 pt-2 pb-3 space-y-1">
-              <MobileNavLink href="/contract-builder">Contract-builder</MobileNavLink>
+              {/* <MobileNavLink href="/contract-builder">Contract-builder</MobileNavLink> */}
               <MobileNavLink href="/testcase-generator">Test</MobileNavLink>
               <MobileNavLink href="/audit">Audit</MobileNavLink>
               <MobileNavLink href="/reports">Reports</MobileNavLink>
