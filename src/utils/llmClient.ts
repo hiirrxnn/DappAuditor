@@ -24,6 +24,7 @@ const GEMINI_MODELS = [
   process.env.NEXT_PUBLIC_GEMINI_MODEL,
   'gemini-flash-latest',
   'gemini-2.5-flash',
+  'gemini-2.5-flash-lite',
 ].filter(Boolean) as string[];
 
 export const hasLLMKey = () => Boolean(process.env.NEXT_PUBLIC_GOOGLE_AI_API_KEY);
@@ -46,6 +47,7 @@ export class LLMClient {
 
       let lastError: unknown;
       for (const modelName of GEMINI_MODELS) {
+       for (let attempt = 0; attempt < 2; attempt++) {
         try {
           const model = this.genAI!.getGenerativeModel({
             model: modelName,
@@ -72,9 +74,14 @@ export class LLMClient {
         } catch (err) {
           lastError = err;
           const msg = String((err as Error)?.message ?? err);
-          // Only fall through to the next model when this one isn't available.
-          if (!/404|not found|not supported|unavailable for/i.test(msg)) throw err;
+          const busy = /503|overloaded|high demand|unavailable|500|429|quota|rate/i.test(msg);
+          const missing = /404|not found|not supported/i.test(msg);
+          if (!busy && !missing) throw err;
+          // Busy: wait briefly and retry this model once, then move on. Missing: move on now.
+          if (busy && attempt === 0) { await new Promise(r => setTimeout(r, 1500)); continue; }
+          break;
         }
+       }
       }
       throw lastError;
     },
