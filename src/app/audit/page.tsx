@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Mistral } from "@mistralai/mistralai";
+import { LLMClient } from "@/utils/llmClient";
 import { z } from "zod";
 import { ethers } from 'ethers';
 import { performanceTracker } from '@/utils/performanceTracker';
@@ -68,12 +68,10 @@ const CHAIN_CONFIG = {
 };
 
 // Initialize Mistral client with error handling
-let mistralClient: Mistral | null = null;
+let mistralClient: LLMClient | null = null;
 try {
-  if (process.env.NEXT_PUBLIC_MISTRAL_API_KEY) {
-    mistralClient = new Mistral({
-      apiKey: process.env.NEXT_PUBLIC_MISTRAL_API_KEY
-    });
+  if (process.env.NEXT_PUBLIC_GOOGLE_AI_API_KEY) {
+    mistralClient = new LLMClient();
   }
 } catch (error) {
   console.warn('Mistral client initialization failed:', error);
