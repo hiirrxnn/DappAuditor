@@ -22,9 +22,9 @@ interface ChatResponse {
 // Tried in order; the first model the API key can use wins.
 const GEMINI_MODELS = [
   process.env.NEXT_PUBLIC_GEMINI_MODEL,
-  'gemini-flash-latest',
+  'gemini-2.5-flash-lite', // fast and rarely overloaded
   'gemini-2.5-flash',
-  'gemini-2.5-flash-lite',
+  'gemini-flash-latest',
 ].filter(Boolean) as string[];
 
 export const hasLLMKey = () => Boolean(process.env.NEXT_PUBLIC_GOOGLE_AI_API_KEY);
@@ -49,10 +49,10 @@ export class LLMClient {
       for (const modelName of GEMINI_MODELS) {
        for (let attempt = 0; attempt < 2; attempt++) {
         try {
-          const model = this.genAI!.getGenerativeModel({
-            model: modelName,
-            ...(system ? { systemInstruction: system } : {}),
-          });
+          const model = this.genAI!.getGenerativeModel(
+            { model: modelName, ...(system ? { systemInstruction: system } : {}) },
+            { timeout: 60_000 }, // give up on a stuck model after 60s and try the next one
+          );
           const result = await model.generateContent({
             contents,
             generationConfig: {
@@ -74,11 +74,11 @@ export class LLMClient {
         } catch (err) {
           lastError = err;
           const msg = String((err as Error)?.message ?? err);
-          const busy = /503|overloaded|high demand|unavailable|500|429|quota|rate/i.test(msg);
+          const busy = /503|overloaded|high demand|unavailable|500|429|quota|rate|timeout|timed out|abort/i.test(msg);
           const missing = /404|not found|not supported/i.test(msg);
           if (!busy && !missing) throw err;
           // Busy: wait briefly and retry this model once, then move on. Missing: move on now.
-          if (busy && attempt === 0) { await new Promise(r => setTimeout(r, 1500)); continue; }
+          if (busy && attempt === 0 && !/timeout|timed out|abort/i.test(msg)) { await new Promise(r => setTimeout(r, 1500)); continue; }
           break;
         }
        }
