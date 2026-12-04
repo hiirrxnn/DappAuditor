@@ -265,7 +265,7 @@ ${ragContext}${vulnerabilityTestContext}
       console.log('🤖 Calling Mistral API with enhanced RAG context...');
       
       const response = await mistralClient.chat.complete({
-        model: "mistral-large-latest", // Use more capable model for better RAG processing
+        model: "mistral-small-latest", // Use more capable model for better RAG processing
         messages: [
           {
             role: "user",
