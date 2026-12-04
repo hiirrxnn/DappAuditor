@@ -8,8 +8,7 @@ export async function generateEmbedding(text: string): Promise<number[]> {
   try {
     const response = await mistralClient.embeddings.create({
       model: 'mistral-embed',
-      inputs: [text],
-      encodingFormat: 'float'  // Fixed: camelCase instead of snake_case
+      inputs: [text]
     });
     
     // Handle Mistral's response format
