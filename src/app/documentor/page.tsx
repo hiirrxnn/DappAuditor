@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Mistral } from '@mistralai/mistralai';
+import { LLMClient } from '@/utils/llmClient';
 import {
   FileText,
   Copy,
@@ -25,9 +25,7 @@ import {
 import { vectorStore } from '@/utils/vectorStore';
 import { useRAGTracker } from '@/utils/useRAGTracker';
 
-const mistralClient = new Mistral({
-  apiKey: process.env.NEXT_PUBLIC_MISTRAL_API_KEY!
-});
+const mistralClient = new LLMClient();
 
 // Enhanced interfaces for comprehensive documentation
 interface Parameter {
@@ -130,9 +128,9 @@ const generateDocs = async () => {
     addDebugInfo('🔍 Starting documentation generation...');
     
     // Check API keys
-    if (!process.env.NEXT_PUBLIC_MISTRAL_API_KEY) {
-      console.error('❌ Mistral API key not found');
-      setError('Mistral API key not configured. Please check your environment variables.');
+    if (!process.env.NEXT_PUBLIC_GOOGLE_AI_API_KEY) {
+      console.error('❌ Gemini API key not found');
+      setError('Gemini API key not configured. Please check your environment variables.');
       return;
     }
 
