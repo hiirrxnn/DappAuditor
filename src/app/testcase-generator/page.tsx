@@ -2,7 +2,7 @@
 
 import React, { JSX, useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Mistral } from '@mistralai/mistralai';
+import { LLMClient } from '@/utils/llmClient';
 import { getVulnerabilityContext } from '@/utils/smartBugsData';
 import { useRAGTracker } from '@/utils/useRAGTracker';
 import {
@@ -18,9 +18,7 @@ import {
   Gear
 } from 'phosphor-react';
 
-const mistralClient = new Mistral({
-  apiKey: process.env.NEXT_PUBLIC_MISTRAL_API_KEY!
-});
+const mistralClient = new LLMClient();
 
 type TestFramework = 'hardhat' | 'foundry' | 'remix';
 
