@@ -69,9 +69,7 @@ export default function ProfilePage() {
     // Try multiple RPC providers
     const rpcUrls = [
       'https://ethereum-sepolia-rpc.publicnode.com',
-      'https://sepolia.drpc.org',
-      'https://rpc2.sepolia.org',
-      'https://eth-sepolia.public.blastapi.io'
+      'https://1rpc.io/sepolia'
     ];
     
     let provider: ethers.JsonRpcProvider | null = null;
@@ -82,7 +80,7 @@ export default function ProfilePage() {
         const testProvider = new ethers.JsonRpcProvider(rpcUrl, {
           name: 'sepolia',
           chainId: 11155111
-        });
+        }, { staticNetwork: true });
         
         const blockNumber = await Promise.race([
           testProvider.getBlockNumber(),
