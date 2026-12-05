@@ -16,8 +16,8 @@ const sepoliaTestnet = {
     decimals: 18
   },
   rpcUrls: {
-    default: { http: ['https://eth-sepolia.public.blastapi.io', 'https://sepolia.gateway.tenderly.co', 'https://rpc2.sepolia.org'] },
-    public: { http: ['https://eth-sepolia.public.blastapi.io', 'https://sepolia.gateway.tenderly.co', 'https://rpc2.sepolia.org'] },
+    default: { http: ['https://ethereum-sepolia-rpc.publicnode.com', 'https://1rpc.io/sepolia'] },
+    public: { http: ['https://ethereum-sepolia-rpc.publicnode.com', 'https://1rpc.io/sepolia'] },
   },
   blockExplorers: {
     default: { name: 'Sepolia Etherscan', url: 'https://sepolia.etherscan.io' },

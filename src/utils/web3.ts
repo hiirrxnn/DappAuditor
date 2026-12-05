@@ -27,9 +27,8 @@ export const CHAIN_CONFIG: Record<string, ChainConfig> = {
       decimals: 18
     },
     rpcUrls: [
-      'https://eth-sepolia.public.blastapi.io',
-      'https://sepolia.gateway.tenderly.co',
-      'https://rpc2.sepolia.org'
+      'https://ethereum-sepolia-rpc.publicnode.com',
+      'https://1rpc.io/sepolia'
     ],
     blockExplorerUrls: ['https://sepolia.etherscan.io'],
     iconPath: '/chains/ethereum.svg'
