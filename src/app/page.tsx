@@ -33,7 +33,7 @@ const CHAIN_CONFIG = {
       symbol: 'ETH',
       decimals: 18
     },
-    rpcUrls: ['https://rpc.sepolia.org'],
+    rpcUrls: ['https://ethereum-sepolia-rpc.publicnode.com'],
     blockExplorerUrls: ['https://sepolia.etherscan.io'],
     iconPath: '/chains/ethereum.svg'
   }
