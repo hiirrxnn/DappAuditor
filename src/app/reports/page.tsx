@@ -69,9 +69,8 @@ export default function ReportsPage() {
       
       // Try multiple RPC providers
       const rpcUrls = [
-        'https://sepolia.infura.io/v3/9aa3d95b3bc440fa88ea12eaa4456161',
-        'https://rpc.sepolia.org',
-        'https://eth-sepolia.public.blastapi.io'
+        'https://ethereum-sepolia-rpc.publicnode.com',
+        'https://1rpc.io/sepolia'
       ];
       
       let provider: ethers.JsonRpcProvider | null = null;
@@ -79,10 +78,13 @@ export default function ReportsPage() {
       for (const rpcUrl of rpcUrls) {
         try {
           addDebugInfo(`Trying RPC: ${rpcUrl}`);
-          const testProvider = new ethers.JsonRpcProvider(rpcUrl);
+          const testProvider = new ethers.JsonRpcProvider(rpcUrl, { name: 'sepolia', chainId: 11155111 }, { staticNetwork: true });
           
-          // Test connection
-          const blockNumber = await testProvider.getBlockNumber();
+          // Test connection (give up after 10s so a dead RPC can't hang the page)
+          const blockNumber = await Promise.race([
+            testProvider.getBlockNumber(),
+            new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 10000))
+          ]) as number;
           addDebugInfo(`Connected to ${rpcUrl}, latest block: ${blockNumber}`);
           
           provider = testProvider;
